@@ -83,6 +83,7 @@ function visaoGeral() {
     const quem = cob[q.n];
     return `<tr class="${quem.length ? "" : "semDono"}"><td>Q${String(q.n).padStart(2, "0")}</td>
       <td>${escapar(q.tema)}</td><td class="gabCel">${q.gabarito}</td>
+      <td class="num">${new Set(quem.map((c) => c.codigo)).size}</td>
       <td>${quem.length
         ? quem.map((c) => `<span class="chip" title="${escapar(DISCIPLINA_POR_CODIGO[c.codigo]?.nome || "")}">${escapar(nomeCurto(c.professor))} · ${c.codigo}</span>`).join(" ")
         : '<span class="alertaTxt">nenhuma disciplina</span>'}</td></tr>`;
@@ -97,6 +98,7 @@ function visaoGeral() {
       <div class="admin-grid kpisRel">
         <div class="kpi"><span>Questões cobertas</span><strong>${80 - semDono.length} de 80</strong></div>
         <div class="kpi"><span>Sem nenhuma disciplina</span><strong>${semDono.length}</strong></div>
+        <div class="kpi"><span>Em 2 ou mais disciplinas</span><strong>${QUESTOES.filter((q) => new Set(cob[q.n].map((c) => c.codigo)).size >= 2).length}</strong></div>
         <div class="kpi"><span>Disciplinas com escolhas</span><strong>${new Set(Object.values(mapa).filter((r) => r.questoes?.length).map((r) => String(r.disciplina_codigo))).size} de ${DISCIPLINAS.length}</strong></div>
       </div>
       ${origem === "local" ? '<p class="status aviso">Mostrando apenas o que foi salvo <strong>neste navegador</strong> (a planilha ainda não tem a versão nova do Apps Script).</p>' : ""}
@@ -110,8 +112,8 @@ function visaoGeral() {
 
     <section class="painel">
       <h3>Cobertura das 80 questões</h3>
-      <p class="muted">Linhas destacadas ainda não foram assumidas por nenhuma disciplina.</p>
-      <div class="tablewrap"><table><thead><tr><th>Questão</th><th>Tema</th><th>Gabarito</th><th>Quem vai trabalhar</th></tr></thead>
+      <p class="muted">Uma questão pode ser trabalhada por várias disciplinas ao mesmo tempo. Linhas destacadas ainda não foram escolhidas por ninguém.</p>
+      <div class="tablewrap"><table><thead><tr><th>Questão</th><th>Tema</th><th>Gabarito</th><th>Nº de disciplinas</th><th>Quem vai trabalhar</th></tr></thead>
       <tbody>${linhasQ}</tbody></table></div>
     </section>
 

@@ -35,6 +35,8 @@ input[type="search"] { padding:11px 12px; border:1px solid var(--borda); border-
 .qacoes { display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end; }
 button.btnMini { padding:7px 10px; font-size:.82rem; border-radius:10px; }
 .chips { display:flex; flex-wrap:wrap; gap:5px; margin-top:7px; }
+.chipsRotulo { font-size:.74rem; color:var(--muted); font-weight:700; align-self:center; }
+.dica { margin:10px 0 0; font-size:.88rem; color:var(--muted); }
 .chip { display:inline-block; font-size:.74rem; background:#eef4ff; color:#1d3b6e; border:1px solid #cfdcf5; border-radius:999px; padding:2px 8px; }
 
 .qcorpo { margin-top:10px; border-top:1px dashed var(--borda); padding-top:10px; line-height:1.5; }
@@ -60,7 +62,7 @@ button.btnMini { padding:7px 10px; font-size:.82rem; border-radius:10px; }
 /* Relatório */
 .checkInline { display:flex; align-items:center; gap:6px; font-weight:700; margin:0; padding-bottom:10px; }
 .capa h2 { margin-top:0; }
-.kpisRel { grid-template-columns: repeat(3, minmax(0,1fr)); margin-top:10px; }
+.kpisRel { grid-template-columns: repeat(4, minmax(0,1fr)); margin-top:10px; }
 .discRel h3 { margin-top:0; }
 table.resumo { min-width:0; margin:8px 0 14px; }
 .gabCel { font-weight:900; color:#05603a; text-align:center; }
