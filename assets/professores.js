@@ -111,6 +111,7 @@ function questoesFiltradas() {
     if (secao === "ce" && q.n <= 30) return false;
     if (filtro === "sugeridas" && !q.sugestoes.includes(estado.disciplina.codigo)) return false;
     if (filtro === "selecionadas" && !estado.selecao.has(q.n)) return false;
+    if (filtro === "outros" && !cob[q.n].some((c) => !(c.professor === estado.professor && c.codigo === estado.disciplina.codigo))) return false;
     if (filtro === "semDono" && (cob[q.n].length > 0 || estado.selecao.has(q.n))) return false;
     if (termo) {
       const texto = `${q.tema} ${q.contexto} ${q.enunciado} ${Object.values(q.alternativas).join(" ")}`.toLowerCase();
@@ -125,7 +126,7 @@ function chipsOutros(q, cob) {
     (c) => !(c.professor === estado.professor && c.codigo === estado.disciplina.codigo)
   );
   if (!outros.length) return "";
-  return `<div class="chips">${outros
+  return `<div class="chips"><span class="chipsRotulo">Também trabalhada por:</span>${outros
     .map((c) => {
       const d = DISCIPLINA_POR_CODIGO[c.codigo];
       return `<span class="chip" title="${escapar(d ? d.nome : c.codigo)}">${escapar(nomeCurto(c.professor))} · ${escapar(c.codigo)}</span>`;
