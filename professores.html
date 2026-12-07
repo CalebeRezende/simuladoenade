@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Questões por disciplina — Planejamento 2027 (Pedagogia)</title>
+  <link rel="stylesheet" href="assets/style.css" />
+  <link rel="stylesheet" href="assets/professores.css" />
+  <script src="config.js"></script>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <div>
+      <h1>Questões da prova por disciplina — 2027</h1>
+      <div class="subtitulo">ENADE 2026 / Prova Nacional Docente · Pedagogia · Caderno 1601 (Tipo 01) · gabarito oficial incluído</div>
+    </div>
+    <nav class="navlinks">
+      <a class="btnlink secondary" href="relatorio.html">Relatórios</a>
+      <a class="btnlink secondary" href="index.html">Simulado</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="painel">
+    <div class="controles">
+      <div class="campoLargo">
+        <label for="profSelect">1. Quem é você?</label>
+        <select id="profSelect"><option value="">Escolha seu nome</option></select>
+      </div>
+      <div class="campoLargo">
+        <label for="discSelect">2. Disciplina</label>
+        <select id="discSelect" disabled></select>
+      </div>
+      <div id="codigoBox" class="hidden">
+        <label for="codigoInput">Código dos professores</label>
+        <input id="codigoInput" type="password" placeholder="se a coordenação pediu" />
+      </div>
+    </div>
+    <div id="status" class="status"></div>
+  </section>
+
+  <section id="areaTrabalho" class="hidden">
+    <div class="painel stickyBar">
+      <div class="barra">
+        <div class="contadores" id="contadores"></div>
+        <div class="answerActions">
+          <button class="secondary" id="sugeridasBtn" title="Marca as questões que sugerimos para esta disciplina">Marcar sugeridas</button>
+          <button class="secondary" id="limparBtn">Desmarcar todas</button>
+          <a class="btnlink secondary" id="relatorioLink" href="relatorio.html">Ver meu relatório</a>
+          <button class="success" id="salvarBtn">Salvar</button>
+        </div>
+      </div>
+      <div class="controles filtros">
+        <div>
+          <label for="filtroSel">Mostrar</label>
+          <select id="filtroSel">
+            <option value="todas">Todas as 80 questões</option>
+            <option value="sugeridas">Sugeridas para esta disciplina</option>
+            <option value="selecionadas">Só as que escolhi</option>
+            <option value="semDono">Ainda sem nenhuma disciplina</option>
+          </select>
+        </div>
+        <div>
+          <label for="secaoSel">Parte da prova</label>
+          <select id="secaoSel">
+            <option value="">Todas</option>
+            <option value="fg">Formação Geral Docente (1–30)</option>
+            <option value="ce">Componente Específico (31–80)</option>
+          </select>
+        </div>
+        <div class="campoLargo">
+          <label for="busca">Buscar no texto</label>
+          <input id="busca" type="search" placeholder="ex.: alfabetização, Saeb, inclusão, EJA" />
+        </div>
+      </div>
+    </div>
+
+    <div id="lista" class="listaQuestoes"></div>
+  </section>
+</main>
+
+<dialog id="imgDialog" class="imgDialog">
+  <div class="imgDialogTopo">
+    <strong id="imgTitulo"></strong>
+    <button id="fecharImg" class="secondary">Fechar</button>
+  </div>
+  <div id="imgConteudo"></div>
+</dialog>
+
+<script type="module" src="assets/professores.js"></script>
+</body>
+</html>

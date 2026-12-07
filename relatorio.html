@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Relatório de questões 2027 — Pedagogia</title>
+  <link rel="stylesheet" href="assets/style.css" />
+  <link rel="stylesheet" href="assets/professores.css" />
+  <script src="config.js"></script>
+</head>
+<body class="relatorioPage">
+<header class="printHide">
+  <div class="topbar">
+    <div>
+      <h1>Relatórios de questões — 2027</h1>
+      <div class="subtitulo">ENADE 2026 / Prova Nacional Docente · Pedagogia · Caderno 1601 (Tipo 01)</div>
+    </div>
+    <nav class="navlinks">
+      <a class="btnlink secondary" href="professores.html">Escolher questões</a>
+      <a class="btnlink secondary" href="index.html">Simulado</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="painel printHide">
+    <div class="controles">
+      <div class="campoLargo">
+        <label for="profSelect">Relatório de</label>
+        <select id="profSelect">
+          <option value="">Visão geral da coordenação (todas as disciplinas)</option>
+        </select>
+      </div>
+      <label class="checkInline"><input type="checkbox" id="textoCompleto" checked /> Texto completo das questões</label>
+      <label class="checkInline"><input type="checkbox" id="comImagens" /> Incluir imagens das páginas</label>
+      <button id="imprimirBtn">Imprimir / salvar PDF</button>
+    </div>
+    <div id="status" class="status"></div>
+  </section>
+
+  <div id="relatorio"></div>
+</main>
+
+<script type="module" src="assets/relatorio.js"></script>
+</body>
+</html>

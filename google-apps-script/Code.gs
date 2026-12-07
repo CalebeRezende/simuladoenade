@@ -7,6 +7,16 @@
 var ADMIN_PASSWORD = "iI6Rjh4WZz0AI93ud9NM";
 var SHEET_NAME = "attempts";
 
+// Mapeamento de questões por disciplina (site professores.html).
+// Se quiser exigir um código para os professores salvarem, preencha abaixo.
+// Deixe "" para não exigir código.
+var PROF_PASSWORD = "";
+var MAP_SHEET_NAME = "mapeamento_2027";
+var MAP_HEADERS = [
+  "chave", "professor", "disciplina_codigo", "disciplina_nome",
+  "questoes", "notas", "atualizado_em"
+];
+
 var HEADERS = [
   "id", "created_at", "nome", "email", "prova_codigo", "prova_label",
   "gabarito_codigo", "gabarito_label", "respostas", "correcao",
@@ -32,9 +42,34 @@ function jsonResponse_(obj) {
     .setMimeType(ContentService.MimeType.JSON);
 }
 
+// GET: leitura pública do mapeamento (usado também como "ping" pelo site
+// para saber se esta versão do script já foi implantada).
+function doGet(e) {
+  try {
+    var action = (e && e.parameter && e.parameter.action) || "";
+    if (action === "getMappings") {
+      return jsonResponse_({ ok: true, version: 2, data: listMappings_() });
+    }
+    return jsonResponse_({ ok: true, version: 2 });
+  } catch (err) {
+    return jsonResponse_({ ok: false, error: String(err) });
+  }
+}
+
 function doPost(e) {
   try {
     var body = JSON.parse(e.postData.contents);
+
+    if (body.action === "saveMapping") {
+      if (PROF_PASSWORD && body.codigo !== PROF_PASSWORD) {
+        return jsonResponse_({ ok: false, error: "Código dos professores incorreto." });
+      }
+      return jsonResponse_({ ok: true, data: saveMapping_(body) });
+    }
+
+    if (body.action === "getMappings") {
+      return jsonResponse_({ ok: true, data: listMappings_() });
+    }
 
     if (body.action === "list") {
       if (body.password !== ADMIN_PASSWORD) {
@@ -124,4 +159,76 @@ function safeParse_(value, fallback) {
   } catch (e) {
     return fallback;
   }
+}
+
+// ---------- Mapeamento de questões por disciplina ----------
+
+function getMapSheet_() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getSheetByName(MAP_SHEET_NAME);
+  if (!sheet) {
+    sheet = ss.insertSheet(MAP_SHEET_NAME);
+  }
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(MAP_HEADERS);
+  }
+  return sheet;
+}
+
+function saveMapping_(payload) {
+  var professor = String(payload.professor || "").trim();
+  var codigo = String(payload.disciplina_codigo || "").trim();
+  if (!professor || !codigo) throw new Error("Professor e disciplina são obrigatórios.");
+
+  var questoes = (payload.questoes || [])
+    .map(function (n) { return parseInt(n, 10); })
+    .filter(function (n) { return n >= 1 && n <= 80; })
+    .sort(function (a, b) { return a - b; });
+
+  var notas = {};
+  var rawNotas = payload.notas || {};
+  questoes.forEach(function (n) {
+    var t = String(rawNotas[n] || "").trim();
+    if (t) notas[n] = t.slice(0, 2000);
+  });
+
+  var chave = professor + "|" + codigo;
+  var row = [
+    chave, professor, codigo, String(payload.disciplina_nome || ""),
+    questoes.join(","), JSON.stringify(notas), new Date().toISOString()
+  ];
+
+  var lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    var sheet = getMapSheet_();
+    var values = sheet.getDataRange().getValues();
+    for (var i = 1; i < values.length; i++) {
+      if (values[i][0] === chave) {
+        sheet.getRange(i + 1, 1, 1, row.length).setValues([row]);
+        return rowToMapping_(row);
+      }
+    }
+    sheet.appendRow(row);
+    return rowToMapping_(row);
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function rowToMapping_(row) {
+  return {
+    professor: row[1],
+    disciplina_codigo: String(row[2]),
+    disciplina_nome: row[3],
+    questoes: String(row[4] || "").split(",").filter(String).map(Number),
+    notas: safeParse_(row[5], {}),
+    atualizado_em: row[6] instanceof Date ? row[6].toISOString() : String(row[6] || "")
+  };
+}
+
+function listMappings_() {
+  var sheet = getMapSheet_();
+  var values = sheet.getDataRange().getValues();
+  return values.slice(1).filter(function (r) { return r[0]; }).map(rowToMapping_);
 }
