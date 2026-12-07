@@ -2,6 +2,16 @@
 
 Esta versão foi pensada para publicar no **GitHub Pages** e salvar os resultados de graça numa **Google Sheets**, usando um Apps Script como backend.
 
+## Questões por disciplina — planejamento 2027 (`professores.html`)
+
+Site para cada professor marcar quais questões da **prova ENADE 2026 / Prova Nacional Docente — Pedagogia (caderno 1601, Tipo 01)** são da sua disciplina e gerar um relatório do que vai trabalhar em 2027.
+
+- `professores.html`: o professor escolhe o próprio nome e a disciplina (lista tirada dos horários do 1º semestre de 2027, manhã e noite), vê as 80 questões com texto, alternativas e **gabarito oficial já mesclado**, marca as suas e pode anotar como vai trabalhar cada uma. Cada questão mostra quem mais já a escolheu. Há sugestões de disciplina para cada questão (botão "Marcar sugeridas"), mas a decisão é do professor.
+- `relatorio.html`: relatório por professor (pronto para imprimir/salvar em PDF) e uma visão geral da coordenação com a cobertura das 80 questões e as que ainda não têm disciplina.
+- Dados da prova: `assets/prova2026.js` (questões, gabarito, temas, sugestões, disciplinas e professores); páginas da prova em `prova2026/paginas/` (para ver figuras, gráficos e tirinhas); PDFs em `pdfs/enade_2026_pedagogia_*.pdf`.
+
+**Para as escolhas ficarem salvas para todos**, cole de novo o `google-apps-script/Code.gs` no Apps Script e faça uma nova implantação (ou edite a existente em *Implantar > Gerenciar implantações > Nova versão*). Ele cria a aba `mapeamento_2027` sozinho. Enquanto isso não for feito, o site funciona, mas salva só no navegador de cada professor (aparece um aviso amarelo). Se quiser exigir um código para salvar, preencha `PROF_PASSWORD` no `Code.gs`.
+
 ## O que esta versão faz
 
 - Mostra o PDF da prova.
