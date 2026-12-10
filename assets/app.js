@@ -153,14 +153,18 @@ function lockForm(lock) {
   el("saveBtn").disabled = !state?.startedAt || lock;
   el("submitBtn").disabled = !state?.startedAt || lock;
   el("printBtn").disabled = !submitted;
+
+  el("submitHint").classList.toggle("show", !state?.startedAt && !submitted);
 }
 
 function startAttempt() {
   loadState();
 
   if (!state.name) {
-    alert("Digite o nome da pessoa antes de iniciar.");
+    alert("Digite o nome da pessoa antes de iniciar. Isso é necessário para liberar o botão \"Finalizar e corrigir\".");
     el("studentName").focus();
+    el("studentName").classList.add("campoFaltando");
+    el("studentName").addEventListener("input", () => el("studentName").classList.remove("campoFaltando"), { once: true });
     return;
   }
 
