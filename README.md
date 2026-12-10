@@ -1,4 +1,4 @@
-# Simulado ENADE/PND 2025 — Pedagogia com Google Sheets
+# Simulado ENADE/PND 2026 — Pedagogia com Google Sheets
 
 Esta versão foi pensada para publicar no **GitHub Pages** e salvar os resultados de graça numa **Google Sheets**, usando um Apps Script como backend.
 
@@ -14,9 +14,8 @@ Site para cada professor marcar quais questões da **prova ENADE 2026 / Prova Na
 
 ## O que esta versão faz
 
-- Mostra o PDF da prova.
-- Permite escolher a prova/caderno e o gabarito separadamente.
-- Dá 4 horas para responder.
+- Mostra o PDF da prova: ENADE 2026 / Prova Nacional Docente — Pedagogia (caderno 1601, Tipo 01).
+- Dá 5 horas e 30 minutos para responder.
 - Bloqueia as respostas depois de finalizar.
 - Esconde o cartão-resposta depois da finalização.
 - Mostra a nota no formato `X de 80`.
@@ -76,10 +75,6 @@ Abra `admin.html` e digite a senha definida em `ADMIN_PASSWORD` no `Code.gs`. N�
 5. Salve.
 
 Depois o simulado ficará disponível na URL do GitHub Pages.
-
-## Observação sobre o PDF Tipo 2
-
-O arquivo `pdfs/prova_tipo_2_substituir.pdf` está como placeholder. Substitua pelo PDF correto do Tipo 2 se você for usar esse caderno.
 
 ## Teste local simples
 

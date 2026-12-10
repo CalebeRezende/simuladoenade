@@ -314,7 +314,7 @@ function resetAttempt() {
   loadState();
   el("resultado").style.display = "none";
   renderQuestions();
-  el("timer").textContent = "04:00:00";
+  el("timer").textContent = "05:30:00";
   el("timer").style.background = "#fff3cd";
   clearInterval(interval);
   el("saveBtn").disabled = true;
@@ -341,7 +341,7 @@ function switchExamOrKey() {
     clearInterval(interval);
     interval = setInterval(tick, 1000);
   } else {
-    el("timer").textContent = state.startedAt ? (state.submittedAt ? "Finalizada" : formatMs(timeLeft())) : "04:00:00";
+    el("timer").textContent = state.startedAt ? (state.submittedAt ? "Finalizada" : formatMs(timeLeft())) : "05:30:00";
   }
 
   if (state.submittedAt) showResult(score(), state.savedRemoteId ? "Resultado já salvo na planilha." : "");

@@ -1137,7 +1137,7 @@ export const QUESTOES = [
    "C": "análise dos níveis de proficiência indica melhora no desenvolvimento das habilidades leitoras entre as edições do Saeb.",
    "D": "resultado em Língua Portuguesa evidencia que o desenvolvimento de habilidades decaiu entre 2021 e 2023."
   },
-  "gabarito": "D",
+  "gabarito": "C",
   "tema": "Leitura de gráfico de proficiência do Saeb",
   "sugestoes": [
    "23049",
